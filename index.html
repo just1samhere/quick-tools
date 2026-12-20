@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Tools - Free, Private Browser Utilities</title>
+  <meta name="description" content="Free everyday browser tools: word counter, password generator, and GST bill splitter. 100% client-side, no sign-up.">
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; background: #121212; color: #fff;
+      display: flex; flex-direction: column; align-items: center; padding: 40px 16px;
+    }
+    header { text-align: center; margin-bottom: 32px; max-width: 560px; }
+    h1 { margin: 0 0 10px 0; font-size: 2.2rem; }
+    header p { margin: 0; color: #aaa; font-size: 1.05rem; line-height: 1.5; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px; width: 100%; max-width: 820px;
+    }
+    .card {
+      background: #1e1e1e; border: 1px solid #2d2d2d; border-radius: 18px;
+      padding: 22px; text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #38bdf8; }
+    .icon { font-size: 2rem; margin-bottom: 10px; }
+    .card h2 { margin: 0 0 8px 0; font-size: 1.2rem; }
+    .card p { margin: 0 0 16px 0; color: #aaa; font-size: 0.94rem; line-height: 1.4; }
+    .btn {
+      display: inline-block; align-self: flex-start; padding: 8px 18px;
+      border-radius: 999px; background: #38bdf8; color: #0f172a;
+      font-weight: 600; font-size: 0.9rem;
+    }
+    footer { margin-top: 32px; color: #666; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛠️ Quick Tools</h1>
+    <p>Fast, free, private utilities that run 100% inside your browser. No sign-ups, no uploads.</p>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="word-counter.html">
+      <div>
+        <div class="icon">📝</div>
+        <h2>Word Counter</h2>
+        <p>Count words, characters, sentences, and reading time instantly. Quick case conversion included.</p>
+      </div>
+      <span class="btn">Open Tool →</span>
+    </a>
+
+    <a class="card" href="password.html">
+      <div>
+        <div class="icon">🔐</div>
+        <h2>Password Generator</h2>
+        <p>Generate strong, random passwords locally using your browser's built-in crypto engine.</p>
+      </div>
+      <span class="btn">Open Tool →</span>
+    </a>
+
+    <a class="card" href="bill-split.html">
+      <div>
+        <div class="icon">💸</div>
+        <h2>Bill Splitter (GST)</h2>
+        <p>Split dining bills per person with customizable service charge and GST percentages.</p>
+      </div>
+      <span class="btn">Open Tool →</span>
+    </a>
+  </main>
+
+  <footer>100% client-side • Built for speed &amp; privacy</footer>
+</body>
+</html>
