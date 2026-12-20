@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bill Splitter with GST & Service Charge - Quick Tools</title>
+  <meta name="description" content="Quickly split restaurant bills with adjustable service charge and GST.">
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; background: #121212; color: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px 16px;
+    }
+    .back { position: fixed; top: 16px; left: 16px; color: #bbb; text-decoration: none; font-size: 0.9rem; }
+    .card {
+      width: 100%; max-width: 420px; background: #1e1e1e; border: 1px solid #2d2d2d;
+      border-radius: 18px; padding: 24px;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.55rem; }
+    p.sub { margin: 0 0 18px 0; color: #aaa; font-size: 0.9rem; }
+    label { display: block; font-size: 0.85rem; color: #bbb; margin: 12px 0 4px 0; }
+    input {
+      width: 100%; padding: 11px 12px; font-size: 1rem; border-radius: 10px;
+      border: 1px solid #333; background: #121212; color: #fff;
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .result {
+      margin-top: 20px; background: #121212; border: 1px solid #2d2d2d;
+      border-radius: 14px; padding: 16px; text-align: center;
+    }
+    .per-person { font-size: 2rem; font-weight: 800; color: #4caf50; margin: 4px 0; }
+    .breakdown { font-size: 0.85rem; color: #aaa; }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← All Tools</a>
+  <div class="card">
+    <h1>Bill Splitter</h1>
+    <p class="sub">Split dining bills instantly with service charge &amp; GST.</p>
+
+    <label>Subtotal ($)</label>
+    <input id="subtotal" type="number" step="0.01" placeholder="e.g. 85.00" oninput="calc()" />
+
+    <div class="grid2">
+      <div>
+        <label>Service Charge (%)</label>
+        <input id="svc" type="number" value="10" oninput="calc()" />
+      </div>
+      <div>
+        <label>GST / Tax (%)</label>
+        <input id="gst" type="number" value="9" oninput="calc()" />
+      </div>
+    </div>
+
+    <label>Number of People</label>
+    <input id="people" type="number" min="1" value="2" oninput="calc()" />
+
+    <div class="result">
+      <div style="font-size:0.85rem;color:#aaa;">Each person pays</div>
+      <div class="per-person" id="each">$0.00</div>
+      <div class="breakdown" id="total">Total with charges: $0.00</div>
+    </div>
+  </div>
+
+  <script>
+    function calc() {
+      const sub = parseFloat(document.getElementById('subtotal').value) || 0;
+      const svc = parseFloat(document.getElementById('svc').value) || 0;
+      const gst = parseFloat(document.getElementById('gst').value) || 0;
+      const ppl = Math.max(1, parseInt(document.getElementById('people').value) || 1);
+
+      const withSvc = sub * (1 + svc / 100);
+      const total = withSvc * (1 + gst / 100);
+      const each = total / ppl;
+
+      document.getElementById('each').textContent = '$' + each.toFixed(2);
+      document.getElementById('total').textContent = `Total with charges: $${total.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
