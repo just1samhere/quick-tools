@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Word & Character Counter - Quick Tools</title>
+  <meta name="description" content="Instant browser-based word counter, character counter, and reading time estimator. No sign-up, 100% private.">
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; background: #121212; color: #fff;
+      display: flex; flex-direction: column; align-items: center; padding: 36px 16px;
+    }
+    .back { position: fixed; top: 16px; left: 16px; color: #bbb; text-decoration: none; font-size: 0.9rem; }
+    .container { width: 100%; max-width: 720px; margin-top: 20px; }
+    h1 { margin: 0 0 6px 0; font-size: 1.9rem; }
+    p.sub { margin: 0 0 18px 0; color: #aaa; font-size: 0.95rem; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .stat {
+      background: #1e1e1e; border: 1px solid #2d2d2d; border-radius: 12px;
+      padding: 12px; text-align: center;
+    }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: #38bdf8; }
+    .stat .label { font-size: 0.8rem; color: #aaa; margin-top: 2px; }
+    textarea {
+      width: 100%; height: 240px; padding: 14px; font-size: 1rem; line-height: 1.5;
+      border-radius: 14px; border: 1px solid #333; background: #1e1e1e; color: #fff;
+      resize: vertical; outline: none;
+    }
+    textarea:focus { border-color: #38bdf8; }
+    .actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    button {
+      padding: 10px 18px; border: none; border-radius: 999px; cursor: pointer;
+      font-weight: 600; font-size: 0.9rem; background: #2d2d2d; color: #fff;
+    }
+    button.primary { background: #38bdf8; color: #0f172a; }
+    #msg { margin-top: 8px; font-size: 0.85rem; color: #4caf50; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← All Tools</a>
+  <div class="container">
+    <h1>Word &amp; Character Counter</h1>
+    <p class="sub">Paste or type below. Everything runs locally in your browser—nothing is uploaded.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="num" id="words">0</div><div class="label">Words</div></div>
+      <div class="stat"><div class="num" id="chars">0</div><div class="label">Characters</div></div>
+      <div class="stat"><div class="num" id="charsNoSpace">0</div><div class="label">No Spaces</div></div>
+      <div class="stat"><div class="num" id="sentences">0</div><div class="label">Sentences</div></div>
+      <div class="stat"><div class="num" id="readTime">0m</div><div class="label">Read Time</div></div>
+    </div>
+
+    <textarea id="text" placeholder="Type or paste your text here..." oninput="update()"></textarea>
+
+    <div class="actions">
+      <button class="primary" onclick="copyText()">Copy Text</button>
+      <button onclick="toCase('upper')">UPPERCASE</button>
+      <button onclick="toCase('lower')">lowercase</button>
+      <button onclick="clearText()">Clear</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    const el = document.getElementById('text');
+    const msg = document.getElementById('msg');
+
+    function update() {
+      const val = el.value;
+      const trimmed = val.trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      const chars = val.length;
+      const charsNoSpace = val.replace(/\s/g, '').length;
+      const sentences = trimmed ? (trimmed.match(/[.!?]+(\s|$)/g) || []).length || (words > 0 ? 1 : 0) : 0;
+      const mins = Math.ceil(words / 200);
+
+      document.getElementById('words').textContent = words;
+      document.getElementById('chars').textContent = chars;
+      document.getElementById('charsNoSpace').textContent = charsNoSpace;
+      document.getElementById('sentences').textContent = sentences;
+      document.getElementById('readTime').textContent = words === 0 ? '0m' : `${mins}m`;
+    }
+
+    function toCase(type) {
+      el.value = type === 'upper' ? el.value.toUpperCase() : el.value.toLowerCase();
+      update();
+    }
+
+    function copyText() {
+      navigator.clipboard.writeText(el.value).then(() => {
+        msg.textContent = 'Copied to clipboard!';
+        setTimeout(() => msg.textContent = '', 1800);
+      });
+    }
+
+    function clearText() {
+      el.value = '';
+      msg.textContent = '';
+      update();
+    }
+  </script>
+</body>
+</html>
